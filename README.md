@@ -1,4 +1,6 @@
-# NetShark
+# NetSpector Pro
+
+> The Python package and the command are called `netshark`, so you will see both names below.
 
 Offline network-forensics triage for PCAP/PCAPNG captures. Point it at a capture and it streams every packet through twelve detectors (C2 beaconing, DGA domains, DNS tunnelling, lateral movement, scans, cleartext credentials, exfiltration and more). It then stitches the alerts into per-host attack timelines and writes Wireshark-ready evidence files for each finding.
 
