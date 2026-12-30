@@ -1,6 +1,6 @@
 """STIX 2.1 bundle export.
 
-Design notes (see the wiki "Design Decisions" page for the longer version):
+Design notes:
 - Each alert becomes an Indicator, an Observed Data object, and the SCOs it
   references (addresses + one network-traffic object).
 - The Indicator pattern describes the *connection*
