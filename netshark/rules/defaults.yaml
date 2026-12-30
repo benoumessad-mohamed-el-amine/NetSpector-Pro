@@ -6,6 +6,11 @@ beacon:
   max_cov: 0.20
   max_mad_ratio: 0.25
   min_duration_sec: 10.0
+  call_gap_sec: 0.5  # client packets closer together than this are one call
+  max_destinations: 50000
+  max_calls: 4096
+  ignored_ports:  # periodic by design; remove 123 to inspect NTP too
+    - 123
 
 credentials:
   enabled: true

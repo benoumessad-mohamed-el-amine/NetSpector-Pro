@@ -19,7 +19,7 @@ class TestDetectionModules(unittest.TestCase):
         # Generate 10 packets spaced exactly 1.0 second apart (0.0000 CoV)
         for i in range(10):
             ts_us = (1600000000 + i) * 1_000_000
-            pkt = PacketRef(ts_us, i * 60, 60, 60, "test_beacon", "10.0.0.1", "10.0.0.2", 1234, 80, 6)
+            pkt = PacketRef(ts_us, i * 60, 60, 60, "test_beacon", "10.0.0.1", "10.0.0.2", 1234, 80, 6, payload_len=20)
             flow.add_packet(pkt)
             alts = mod.on_packet(pkt, flow)
             alerts.extend(alts)

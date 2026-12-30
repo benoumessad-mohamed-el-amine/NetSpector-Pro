@@ -17,7 +17,7 @@ It runs on the Python standard library alone: no `scapy`, no `dpkt`, no `pip ins
 
 | Detector | Signal | Kill-chain stage |
 |---|---|---|
-| C2 beaconing | Inter-arrival-time regularity: coefficient of variation ≤ 0.20 **and** MAD/median ≤ 0.25 over ≥ 12 samples | Command & Control |
+| C2 beaconing | Regular timing of a client's calls to one server, within a connection or across many: coefficient of variation ≤ 0.20 **and** MAD/median ≤ 0.25 over ≥ 12 calls | Command & Control |
 | DGA domains | Shannon entropy ≥ 3.8 bits/char or ≥ 5-consonant runs, after AD/SRV and cloud-telemetry suppression | Command & Control |
 | DNS tunnelling | Per-parent-domain query volume, long subdomains, TXT/NULL/CNAME/MX skew | Exfiltration |
 | Exfiltration | Internal → external flows that are upload-heavy (bytes out ≥ 5 MB and out/in ≥ 10×) | Exfiltration |
