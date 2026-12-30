@@ -11,13 +11,11 @@ It runs on the Python standard library alone: no `scapy`, no `dpkt`, no `pip ins
 ![deps](https://img.shields.io/badge/runtime%20deps-0-brightgreen)
 ![license](https://img.shields.io/badge/license-MIT-blue)
 
-> **Why the design looks the way it does** (the stdlib-only constraint, the streaming memory model, how the beacon statistics were chosen, the threat model for hostile captures) is written up in the **[project wiki](https://github.com/benoumessad-mohamed-el-amine/NetSpector-Pro/wiki)**.
-
 ## What it finds
 
 | Detector | Signal | Kill-chain stage |
 |---|---|---|
-| C2 beaconing | Inter-arrival-time regularity: coefficient of variation ≤ 0.20 **and** MAD/median ≤ 0.25 over ≥ 12 samples | Command & Control |
+| C2 beaconing | Regular timing of a client's calls to one server, within a connection or across many: coefficient of variation ≤ 0.20 **and** MAD/median ≤ 0.25 over ≥ 12 calls | Command & Control |
 | DGA domains | Shannon entropy ≥ 3.8 bits/char or ≥ 5-consonant runs, after AD/SRV and cloud-telemetry suppression | Command & Control |
 | DNS tunnelling | Per-parent-domain query volume, long subdomains, TXT/NULL/CNAME/MX skew | Exfiltration |
 | Exfiltration | Internal → external flows that are upload-heavy (bytes out ≥ 5 MB and out/in ≥ 10×) | Exfiltration |
@@ -86,7 +84,7 @@ CI runs the suite on Python 3.11–3.13 on a bare interpreter, which is what enf
 
 ## Limits
 
-There is no TCP stream reassembly: payload detectors see one segment at a time. IPv6 extension headers are not walked. The flow table caps active flows, but a single very long flow keeps every packet reference it has seen. The wiki has the full list and the reasoning behind each limit.
+There is no TCP stream reassembly: payload detectors see one segment at a time. IPv6 extension headers are not walked. The flow table caps active flows, but a single very long flow keeps every packet reference it has seen.
 
 ## License
 
